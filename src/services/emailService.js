@@ -1,0 +1,25 @@
+async function fetchEmails() {
+
+  return [
+    {
+      subject: "Flight Booking Confirmation",
+      sender: "airindia@airindia.com",
+      body: "",
+      attachment: "sample-flight.pdf"
+    },
+    {
+      subject: "Hotel Reservation Confirmed",
+      sender: "booking@booking.com",
+      body: `
+        Guest: Alice Smith
+        Booking ID: HTL567
+        Hotel: Taj Palace
+        Check-in: 2026-04-01
+        Check-out: 2026-04-05
+      `
+    }
+  ];
+
+}
+
+module.exports = { fetchEmails };
