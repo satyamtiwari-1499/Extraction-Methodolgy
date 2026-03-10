@@ -1,5 +1,5 @@
+// NEW
 async function fetchEmails() {
-
   return [
     {
       subject: "Flight Booking Confirmation",
@@ -17,9 +17,18 @@ async function fetchEmails() {
         Check-in: 2026-04-01
         Check-out: 2026-04-05
       `
+    },
+    {
+      subject: "Random Newsletter",
+      sender: "newsletter@random.com",
+      body: "This is not a  email"
+    },
+    {
+      subject: " Leoder etter",
+      sender: "miter@random.com",
+      body: "This is not  email"
     }
   ];
-
 }
 
 module.exports = { fetchEmails };

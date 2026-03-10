@@ -2,25 +2,29 @@ const fs = require("fs");
 const pdfParse = require("pdf-parse");
 
 async function extractPDFText(filePath) {
-
   try {
+    if (!fs.existsSync(filePath)) {
+      console.warn("PDF file not found:", filePath);
+      return null;
+    }
 
     const dataBuffer = fs.readFileSync(filePath);
-
     const data = await pdfParse(dataBuffer);
 
-    console.log("PDF TEXT:\n", data.text);
+    // Normalize line breaks and spaces
+    const text = data.text.replace(/\r\n/g, "\n").replace(/\u00A0/g, " ").trim();
+    if (!text) {
+      console.warn("PDF has no extractable text:", filePath);
+      return null;
+    }
 
-    return data.text;
+    console.log("PDF TEXT:\n", text);
+    return text;
 
   } catch (error) {
-
     console.error("PDF parsing error:", error);
-
     return null;
-
   }
-
 }
 
 module.exports = { extractPDFText };

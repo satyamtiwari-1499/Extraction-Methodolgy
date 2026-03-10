@@ -1,5 +1,4 @@
 function isTravelEmail(text) {
-
   const keywords = [
     "flight",
     "pnr",
@@ -12,7 +11,6 @@ function isTravelEmail(text) {
   ];
 
   const lower = text.toLowerCase();
-
   return keywords.some(k => lower.includes(k));
 }
 
